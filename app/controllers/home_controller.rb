@@ -3,6 +3,6 @@
 class HomeController < InertiaController
   def index
     @instructors = User.instructor.as_json(only: %i[id name])
-    render inertia: {}
+    render inertia: { instructors: @instructors }
   end
 end
