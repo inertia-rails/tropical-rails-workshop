@@ -1,4 +1,4 @@
-import { Head, Link } from "@inertiajs/react"
+import { Head, Link, router, usePage } from "@inertiajs/react"
 import { useState } from "react"
 
 import { FormField } from "@/components/FormField"
@@ -23,11 +23,19 @@ interface Props {
 }
 
 export default function LessonsIndex({ course, lessons }: Props) {
+  const { errors } = usePage().props
   const [open, setOpen] = useState(false)
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
-    window.alert("TODO: wire up form submission with router.post()")
+    router.post(
+      `/courses/${course.id}/lessons`,
+      new FormData(e.currentTarget),
+      {
+        preserveScroll: false,
+        onSuccess: () => setOpen(false),
+      },
+    )
   }
 
   return (
@@ -68,21 +76,21 @@ export default function LessonsIndex({ course, lessons }: Props) {
             <DialogTitle>New Lesson</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <FormField label="Title">
+            <FormField label="Title" error={errors.title}>
               <Input name="title" placeholder="Lesson title" />
             </FormField>
 
-            <FormField label="Description">
+            <FormField label="Description" error={errors.description}>
               <Textarea name="description" placeholder="Description" rows={3} />
             </FormField>
 
-            <ImageField name="cover_image" />
+            <ImageField name="cover_image" error={errors.cover_image} />
 
             <div className="grid grid-cols-2 gap-4">
-              <FormField label="Scheduled at">
+              <FormField label="Scheduled at" error={errors.scheduled_at}>
                 <Input name="scheduled_at" type="datetime-local" />
               </FormField>
-              <FormField label="Duration (min)">
+              <FormField label="Duration (min)" error={errors.duration_minutes}>
                 <Input
                   name="duration_minutes"
                   type="number"
