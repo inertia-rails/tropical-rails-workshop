@@ -5,4 +5,3 @@ class InertiaController < ApplicationController
   # see https://inertia-rails.dev/guide/shared-data
   #   inertia_share user: -> { Current.user&.as_json(only: [:id, :name, :email]) }
 end
-

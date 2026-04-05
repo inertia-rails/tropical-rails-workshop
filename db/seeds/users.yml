@@ -1,0 +1,119 @@
+- name: Svyatoslav Kryukov
+  email: svyat@bossanertia.com
+  role: instructor
+
+- name: Brian Knoles
+  email: bknoles@bossanertia.com
+  role: instructor
+
+- name: Brandon Shar
+  email: brandon@bossanertia.com
+  role: instructor
+
+- name: Priya Mehta
+  email: priya@example.com
+  role: student
+
+- name: Tom Rizzo
+  email: tom@example.com
+  role: student
+
+- name: Aisha Okonkwo
+  email: aisha@example.com
+  role: student
+
+- name: Marcus Chen
+  email: marcus@example.com
+  role: student
+
+- name: Elena Rodriguez
+  email: elena@example.com
+  role: student
+
+- name: Raj Patel
+  email: raj@example.com
+  role: student
+
+- name: Sofia Nilsson
+  email: sofia@example.com
+  role: student
+
+- name: Jamal Washington
+  email: jamal@example.com
+  role: student
+
+- name: Mei Tanaka
+  email: mei@example.com
+  role: student
+
+- name: Oliver Schmidt
+  email: oliver@example.com
+  role: student
+
+- name: Fatima Al-Hassan
+  email: fatima@example.com
+  role: student
+
+- name: Lucas Silva
+  email: lucas@example.com
+  role: student
+
+- name: Nina Kowalski
+  email: nina@example.com
+  role: student
+
+- name: Dmitri Volkov
+  email: dmitri@example.com
+  role: student
+
+- name: Zara Ahmed
+  email: zara@example.com
+  role: student
+
+- name: Ethan O'Brien
+  email: ethan@example.com
+  role: student
+
+- name: Amara Diallo
+  email: amara@example.com
+  role: student
+
+- name: Hiroshi Yamamoto
+  email: hiroshi@example.com
+  role: student
+
+- name: Isabella Rossi
+  email: isabella@example.com
+  role: student
+
+- name: Kai Nakamura
+  email: kai@example.com
+  role: student
+
+- name: Leila Haddad
+  email: leila@example.com
+  role: student
+
+- name: Noah Andersson
+  email: noah@example.com
+  role: student
+
+- name: Camila Vargas
+  email: camila@example.com
+  role: student
+
+- name: Arjun Sharma
+  email: arjun@example.com
+  role: student
+
+- name: Yara Costa
+  email: yara@example.com
+  role: student
+
+- name: Felix Dubois
+  email: felix@example.com
+  role: student
+
+- name: Ingrid Larsen
+  email: ingrid@example.com
+  role: student

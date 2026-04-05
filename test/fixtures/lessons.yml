@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+basic_chords:
+  title: Basic Chords
+  description: How many songs can one play with G-C-D?
+  position: 1
+  scheduled_at: 2026-04-01 15:09:41
+  duration_minutes: 60
+  course: guitar
+
+breath_control:
+  title: Breath Control
+  description: All about the diaphragm
+  position: 1
+  scheduled_at: 2026-04-01 15:09:41
+  duration_minutes: 60
+  course: singing
