@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+guitar:
+  title: Bossa Nova Guitar Fundamentals
+  description: Learn the fingerpicking patterns and chord voicings that define bossa nova guitar.
+  category: guitar
+  level: beginner
+  instructor: instructor
+
+singing:
+  title: Jazz & MPB Vocal Technique
+  description: Develop breath support and phrasing rooted in Brazilian jazz and MPB.
+  category: singing
+  level: beginner
+  instructor: instructor

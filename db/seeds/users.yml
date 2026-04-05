@@ -1,0 +1,19 @@
+- name: Svyatoslav Kryukov
+  email: svyat@bossanertia.com
+  role: instructor
+
+- name: Brian Knoles
+  email: bknoles@bossanertia.com
+  role: instructor
+
+- name: Brandon Shar
+  email: brandon@bossanertia.com
+  role: instructor
+
+- name: Priya Mehta
+  email: priya@example.com
+  role: student
+
+- name: Tom Rizzo
+  email: tom@example.com
+  role: student

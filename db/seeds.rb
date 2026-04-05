@@ -1,9 +1,21 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+def seed(path, model, find_by:)
+  results = YAML.load_file(Rails.root.join("db/seeds/#{path}.yml")).map do |attrs|
+    attrs = yield(attrs) if block_given?
+    record = model.find_or_initialize_by(attrs.slice(find_by))
+    record.update!(attrs)
+    record.previously_new_record? ? :added : :updated
+  end
+  puts "#{model.name}: #{results.tally.map { |k, v| "#{v} #{k}" }.join(", ")}"
+end
+
+seed("users", User, find_by: "email") do |attrs|
+  attrs.merge("password" => "password")
+end
+
+seed("courses", Course, find_by: "title") do |attrs|
+  attrs.merge("instructor" => User.find_by!(email: attrs.delete("instructor_email")))
+end
+
+seed("lessons", Lesson, find_by: "title") do |attrs|
+  attrs.merge("course" => Course.find_by!(title: attrs.delete("course_title")))
+end
