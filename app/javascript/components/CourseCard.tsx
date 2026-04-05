@@ -5,6 +5,7 @@ import { CourseLevelBadge } from "@/components/CourseLevelBadge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { capitalize } from "@/lib/utils"
+import * as r from "@/routes"
 import type { Course } from "@/types"
 
 export default function CourseCard({ course }: { course: Course }) {
@@ -45,7 +46,7 @@ export default function CourseCard({ course }: { course: Course }) {
           </p>
           <div className="flex items-center gap-2">
             <Button size="sm" variant="outline" asChild>
-              <Link href={`/courses/${course.id}`}>View</Link>
+              <Link href={r.courses.show(course.id)}>View</Link>
             </Button>
           </div>
         </div>

@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { AppLayout } from "@/layouts/app-layout"
+import * as r from "@/routes"
 import type { Lesson } from "@/types"
 
 interface Props {
@@ -28,14 +29,10 @@ export default function LessonsIndex({ course, lessons }: Props) {
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
-    router.post(
-      `/courses/${course.id}/lessons`,
-      new FormData(e.currentTarget),
-      {
-        preserveScroll: false,
-        onSuccess: () => setOpen(false),
-      },
-    )
+    router.post(r.lessons.create(course.id), new FormData(e.currentTarget), {
+      preserveScroll: false,
+      onSuccess: () => setOpen(false),
+    })
   }
 
   return (
@@ -45,7 +42,7 @@ export default function LessonsIndex({ course, lessons }: Props) {
         <div className="mb-10 flex items-start justify-between gap-4">
           <div className="space-y-2">
             <Link
-              href={`/courses/${course.id}`}
+              href={r.courses.show(course.id)}
               className="text-muted-foreground hover:text-foreground text-sm transition-colors"
             >
               ← {course.title}
