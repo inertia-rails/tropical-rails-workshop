@@ -9,14 +9,11 @@ import { InstructorsGrid } from "./components/InstructorsGrid"
 import { StatsBar } from "./components/StatsBar"
 import { Testimonials } from "./components/Testimonials"
 
-// interface HomeProps {
-//   instructors: Instructor[]
-// }
+interface HomeProps {
+  instructors: Instructor[]
+}
 
-export default function Home() {
-  // TODO: replace with real data passed from controller
-  const instructors = [] as Instructor[]
-
+export default function Home({ instructors }: HomeProps) {
   return (
     <AppLayout>
       <Head title="Bossanertia — Music School" />
