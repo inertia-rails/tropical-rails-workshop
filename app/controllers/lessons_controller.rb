@@ -12,6 +12,7 @@ class LessonsController < InertiaController
     course = Course.find(params[:course_id])
     lesson = course.lessons.new(lesson_params)
 
+    precognition!(lesson)
     if lesson.save
       redirect_to course_lessons_path(course), notice: "Lesson created."
     else
