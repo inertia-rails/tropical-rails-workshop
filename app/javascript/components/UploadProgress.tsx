@@ -1,8 +1,13 @@
+import { useFormContext } from "@inertiajs/react"
+
 interface Props {
-  progress: { percentage?: number } | null
+  progress?: { percentage?: number } | null
 }
 
-export function UploadProgress({ progress }: Props) {
+export function UploadProgress({ progress: progressProp }: Props = {}) {
+  const form = useFormContext()
+  const progress = progressProp ?? form?.progress
+
   if (!progress) return null
 
   return (

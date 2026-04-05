@@ -1,6 +1,7 @@
 import { Link } from "@inertiajs/react"
 
 import { Toaster } from "@/components/ui/sonner"
+import * as r from "@/routes"
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,7 +18,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="flex items-center gap-6">
             <Link
-              href="/courses"
+              href={r.courses.index()}
               className="text-muted-foreground hover:text-foreground text-sm font-medium transition-colors"
             >
               Courses
@@ -39,13 +40,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
             <nav className="text-navy-foreground/70 flex gap-6 text-sm">
               <Link
-                href="/courses"
+                href={r.courses.index()}
                 className="hover:text-navy-foreground transition-colors"
               >
                 Courses
               </Link>
               <Link
-                href="/about"
+                href={r.about.index()}
                 className="hover:text-navy-foreground transition-colors"
               >
                 About

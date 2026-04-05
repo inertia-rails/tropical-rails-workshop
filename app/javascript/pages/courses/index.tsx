@@ -3,6 +3,7 @@ import { Head, Link } from "@inertiajs/react"
 import CourseCard from "@/components/CourseCard"
 import { Button } from "@/components/ui/button"
 import { AppLayout } from "@/layouts/app-layout"
+import * as r from "@/routes"
 import type { Course } from "@/types"
 
 interface CoursesIndexProps {
@@ -22,7 +23,7 @@ export default function CoursesIndex({ courses }: CoursesIndexProps) {
             </p>
           </div>
           <Button asChild className="cursor-pointer">
-            <Link href="/courses/new">New Course</Link>
+            <Link href={r.courses.new()}>New Course</Link>
           </Button>
         </div>
 

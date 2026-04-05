@@ -2,6 +2,7 @@ import { Link } from "@inertiajs/react"
 import { Clock } from "lucide-react"
 
 import { Card, CardContent } from "@/components/ui/card"
+import * as r from "@/routes"
 import type { Lesson } from "@/types"
 
 export function LessonCard({ lesson }: { lesson: Lesson }) {
@@ -50,7 +51,10 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
           )}
           <Link
             method="delete"
-            href={`/courses/${lesson.course_id}/lessons/${lesson.id}`}
+            href={r.lessons.destroy({
+              courseId: lesson.course_id,
+              id: lesson.id,
+            })}
             as="button"
             onClick={(e) => {
               if (!window.confirm("Delete this lesson?")) e.preventDefault()

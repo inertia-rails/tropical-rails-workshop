@@ -39,6 +39,7 @@ class CoursesController < InertiaController
   def create
     course = Course.new(**course_params)
 
+    precognition!(course)
     if course.save
       redirect_to course_path(course), notice: "Course created."
     else
@@ -50,8 +51,10 @@ class CoursesController < InertiaController
     course = Course.find(params[:id])
 
     course.cover_image.purge if params[:remove_cover_image] == "1"
+    course.assign_attributes(course_params)
+    precognition!(course)
 
-    if course.update(course_params)
+    if course.save
       redirect_to course_path(course), notice: "Course updated."
     else
       redirect_to edit_course_path(course), inertia: { errors: course.errors.to_hash(true) }, alert: "Course not updated."
