@@ -9,9 +9,14 @@ class LessonsController < InertiaController
   end
 
   def create
-    # course = Course.find(params[:course_id])
-    # lesson = course.lessons.new(lesson_params)
-    # if lesson.save ...
+    course = Course.find(params[:course_id])
+    lesson = course.lessons.new(lesson_params)
+
+    if lesson.save
+      redirect_to course_lessons_path(course), notice: "Lesson created."
+    else
+      redirect_to course_lessons_path(course), inertia: { errors: lesson.errors.to_hash(true) }
+    end
   end
 
   def destroy
