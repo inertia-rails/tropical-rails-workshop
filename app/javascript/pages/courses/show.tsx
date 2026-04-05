@@ -6,6 +6,7 @@ import { LessonCard } from "@/components/LessonCard"
 import { Button } from "@/components/ui/button"
 import { AppLayout } from "@/layouts/app-layout"
 import { capitalize } from "@/lib/utils"
+import * as r from "@/routes"
 import type { Course, Lesson } from "@/types"
 
 interface CoursesShowProps {
@@ -19,21 +20,21 @@ export default function CoursesShow({ course }: CoursesShowProps) {
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-8 flex items-center justify-between">
           <Link
-            href="/courses"
+            href={r.courses.index()}
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
           >
             ← All Courses
           </Link>
           <div className="flex items-center gap-4">
             <Link
-              href={`/courses/${course.id}/edit`}
+              href={r.courses.edit(course.id)}
               className="text-muted-foreground hover:text-foreground text-sm transition-colors"
             >
               Edit course
             </Link>
             <Link
               method="delete"
-              href={`/courses/${course.id}`}
+              href={r.courses.destroy(course.id)}
               as="button"
               onClick={(e) => {
                 if (!window.confirm("Delete this course?")) e.preventDefault()
@@ -83,7 +84,7 @@ export default function CoursesShow({ course }: CoursesShowProps) {
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-semibold tracking-tight">Lessons</h2>
             <Button variant="outline" asChild className="cursor-pointer">
-              <Link href={`/courses/${course.id}/lessons`}>View all</Link>
+              <Link href={r.lessons.index(course.id)}>View all</Link>
             </Button>
           </div>
           {course.lessons.length === 0 ? (

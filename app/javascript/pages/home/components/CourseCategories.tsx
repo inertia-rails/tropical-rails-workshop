@@ -3,6 +3,7 @@ import { Guitar, Mic2, Music2 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
+import * as r from "@/routes"
 
 const courses = [
   {
@@ -62,7 +63,7 @@ export function CourseCategories() {
                   {description}
                 </p>
                 <Link
-                  href="/courses"
+                  href={r.courses.index()}
                   className="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
                 >
                   Browse {category} courses →

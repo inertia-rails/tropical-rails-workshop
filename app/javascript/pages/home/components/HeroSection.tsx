@@ -3,6 +3,7 @@ import { ChevronsRight, Guitar, Mic2, Music2 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import * as r from "@/routes"
 
 export function HeroSection() {
   return (
@@ -24,10 +25,10 @@ export function HeroSection() {
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button size="lg" asChild>
-              <Link href="/courses">Explore Courses</Link>
+              <Link href={r.courses.index()}>Explore Courses</Link>
             </Button>
             <Button size="lg" variant="ghost" asChild>
-              <Link href="/about">Meet the instructors →</Link>
+              <Link href={r.about.index()}>Meet the instructors →</Link>
             </Button>
           </div>
         </div>

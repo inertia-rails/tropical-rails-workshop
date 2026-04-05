@@ -63,3 +63,4 @@ group :test do
 end
 gem "rails_vite" # Vite integration [https://github.com/skryukov/rails_vite]
 gem "inertia_rails", "~> 3.19" # Inertia.js adapter [https://inertia-rails.dev]
+gem "typelizer" # Type-safe TypeScript types & route helpers [https://typelizer.dev]
