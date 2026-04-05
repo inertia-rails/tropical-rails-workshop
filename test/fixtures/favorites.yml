@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+guiatar_favorite:
+  user: instructor
+  course: guitar
+
+singing_favorite:
+  user: student
+  course: singing

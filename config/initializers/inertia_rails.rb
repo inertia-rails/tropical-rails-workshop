@@ -7,4 +7,3 @@ InertiaRails.configure do |config|
   config.use_data_inertia_head_attribute = true
   config.always_include_errors_hash = true
 end
-

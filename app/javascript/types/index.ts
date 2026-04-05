@@ -1,3 +1,5 @@
+export type * from "./models"
+
 export interface FlashData {
   notice?: string
   alert?: string

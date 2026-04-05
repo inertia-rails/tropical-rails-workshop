@@ -1,0 +1,62 @@
+- course_title: Bossa Nova Guitar Fundamentals
+  title: Basic Chord Voicings
+  description: >
+    Learn the essential bossa nova chord shapes — major 7ths, minor 7ths,
+    and dominant 9ths that give the genre its signature harmonic color.
+  position: 1
+  duration_minutes: 45
+  scheduled_at: 2026-04-14 18:00:00
+
+- course_title: Bossa Nova Guitar Fundamentals
+  title: The Bossa Nova Rhythm Pattern
+  description: >
+    Master the syncopated right-hand pattern that drives every bossa nova tune.
+    We'll break it down beat by beat and build up to full tempo.
+  position: 2
+  duration_minutes: 45
+  scheduled_at: 2026-04-21 18:00:00
+
+- course_title: Bossa Nova Guitar Fundamentals
+  title: Playing Garota de Ipanema
+  description: >
+    Put it all together with the most famous bossa nova song ever written.
+    We'll learn the full arrangement from intro to coda.
+  position: 3
+  duration_minutes: 60
+  scheduled_at: 2026-04-28 18:00:00
+
+- course_title: Jazz & MPB Vocal Technique
+  title: Breath Support & Tone Placement
+  description: >
+    Build a solid vocal foundation with diaphragmatic breathing exercises
+    and learn where to place your tone for that warm Brazilian jazz sound.
+  position: 1
+  duration_minutes: 40
+  scheduled_at: 2026-04-15 19:00:00
+
+- course_title: Jazz & MPB Vocal Technique
+  title: Phrasing & Interpretation
+  description: >
+    Study how Elis Regina and João Gilberto bend timing and melody
+    to create their distinctive interpretive styles.
+  position: 2
+  duration_minutes: 40
+  scheduled_at: 2026-04-22 19:00:00
+
+- course_title: Samba & Forró for Beginners
+  title: Samba Footwork Basics
+  description: >
+    Learn the basic samba step, weight transfer, and hip movement.
+    We'll drill solo technique before adding any partnering.
+  position: 1
+  duration_minutes: 50
+  scheduled_at: 2026-04-16 20:00:00
+
+- course_title: Samba & Forró for Beginners
+  title: Introduction to Forró
+  description: >
+    Explore the close embrace and simple two-step of forró.
+    Perfect for social dancing — no prior partner experience needed.
+  position: 2
+  duration_minutes: 50
+  scheduled_at: 2026-04-23 20:00:00
