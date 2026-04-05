@@ -2,10 +2,7 @@
 
 class HomeController < InertiaController
   def index
-    render inertia: {
-      rails_version: Rails.version,
-      ruby_version: RUBY_DESCRIPTION,
-      inertia_rails_version: InertiaRails::VERSION
-    }
+    @instructors = User.instructor.as_json(only: %i[id name])
+    render inertia: {}
   end
 end
