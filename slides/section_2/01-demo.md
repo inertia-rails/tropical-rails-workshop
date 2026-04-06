@@ -51,4 +51,6 @@ const { errors } = usePage().props
 
 `usePage()` gives access to shared props — including anything passed via `inertia: { ... }` on a redirect.
 
-(Screenshot: network tab showing POST → 302 → GET sequence)
+### PRG in the Network tab
+
+![](./PRG-inertia.png)
