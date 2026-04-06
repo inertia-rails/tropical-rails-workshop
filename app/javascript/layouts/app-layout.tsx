@@ -1,11 +1,25 @@
-import { Link } from "@inertiajs/react"
+import { Head, Link, router, usePage } from "@inertiajs/react"
 
+import { UserAvatar } from "@/components/UserAvatar"
+import { Button } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import * as r from "@/routes"
 
-export function AppLayout({ children }: { children: React.ReactNode }) {
+export function AppLayout({
+  title,
+  children,
+}: {
+  title?: string
+  children: React.ReactNode
+}) {
+  const { auth } = usePage().props
+
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col">
+      <Head
+        title={title ? `${title} — Bossanertia` : "Bossanertia — Music School"}
+      />
+
       <Toaster richColors position="top-right" />
 
       <header className="border-border/60 bg-background/90 sticky top-0 z-50 border-b backdrop-blur-sm">
@@ -23,6 +37,32 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             >
               Courses
             </Link>
+
+            {auth.user ? (
+              <>
+                <div className="flex items-center gap-2">
+                  <UserAvatar name={auth.user.name} />
+                  <span className="text-sm font-medium">{auth.user.name}</span>
+                </div>
+                <Link
+                  href={r.sessions.destroy()}
+                  onBefore={() => router.clearHistory()}
+                  as="button"
+                  className="text-muted-foreground hover:text-foreground cursor-pointer text-sm font-medium transition-colors"
+                >
+                  Log out
+                </Link>
+              </>
+            ) : (
+              <>
+                <Button variant="ghost" size="sm" asChild>
+                  <Link href={r.sessions.new()}>Log in</Link>
+                </Button>
+                <Button size="sm" asChild>
+                  <Link href={r.registrations.new()}>Sign up</Link>
+                </Button>
+              </>
+            )}
           </nav>
         </div>
       </header>

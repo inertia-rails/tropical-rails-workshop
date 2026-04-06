@@ -1,19 +1,18 @@
-import { Head, Link } from "@inertiajs/react"
+import { Link } from "@inertiajs/react"
 
 import CourseCard from "@/components/CourseCard"
 import { Button } from "@/components/ui/button"
-import { AppLayout } from "@/layouts/app-layout"
 import * as r from "@/routes"
 import type { Course } from "@/types"
 
 interface CoursesIndexProps {
   courses: Course[]
+  can_create: boolean
 }
 
-export default function CoursesIndex({ courses }: CoursesIndexProps) {
+const CoursesIndex = ({ courses, can_create }: CoursesIndexProps) => {
   return (
-    <AppLayout>
-      <Head title="Courses — Bossanertia" />
+    <>
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-10 flex items-start justify-between gap-4">
           <div className="space-y-2">
@@ -22,9 +21,11 @@ export default function CoursesIndex({ courses }: CoursesIndexProps) {
               Browse our full catalog across guitar, singing, and dance.
             </p>
           </div>
-          <Button asChild className="cursor-pointer">
-            <Link href={r.courses.new()}>New Course</Link>
-          </Button>
+          {can_create && (
+            <Button asChild className="cursor-pointer">
+              <Link href={r.courses.new()}>New Course</Link>
+            </Button>
+          )}
         </div>
 
         {courses.length === 0 ? (
@@ -39,6 +40,10 @@ export default function CoursesIndex({ courses }: CoursesIndexProps) {
           </div>
         )}
       </section>
-    </AppLayout>
+    </>
   )
 }
+
+CoursesIndex.layout = { title: "Courses" }
+
+export default CoursesIndex

@@ -1,10 +1,9 @@
-import { Head, Link } from "@inertiajs/react"
+import { Link, setLayoutProps } from "@inertiajs/react"
 
 import { CourseCategoryIcon } from "@/components/CourseCategoryIcon"
 import { CourseLevelBadge } from "@/components/CourseLevelBadge"
 import { LessonCard } from "@/components/LessonCard"
 import { Button } from "@/components/ui/button"
-import { AppLayout } from "@/layouts/app-layout"
 import { capitalize } from "@/lib/utils"
 import * as r from "@/routes"
 import type { Course, Lesson } from "@/types"
@@ -14,9 +13,10 @@ interface CoursesShowProps {
 }
 
 export default function CoursesShow({ course }: CoursesShowProps) {
+  setLayoutProps({ title: course.title })
+
   return (
-    <AppLayout>
-      <Head title={`${course.title} — Bossanertia`} />
+    <>
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-8 flex items-center justify-between">
           <Link
@@ -25,25 +25,26 @@ export default function CoursesShow({ course }: CoursesShowProps) {
           >
             ← All Courses
           </Link>
-          <div className="flex items-center gap-4">
-            <Link
-              href={r.courses.edit(course.id)}
-              className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-            >
-              Edit course
-            </Link>
-            <Link
-              method="delete"
-              href={r.courses.destroy(course.id)}
-              as="button"
-              onClick={(e) => {
-                if (!window.confirm("Delete this course?")) e.preventDefault()
-              }}
-              className="text-destructive hover:text-destructive/80 cursor-pointer text-sm transition-colors"
-            >
-              Delete course
-            </Link>
-          </div>
+          {course.can_edit && (
+            <div className="flex items-center gap-4">
+              <Link
+                href={r.courses.edit(course.id)}
+                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+              >
+                Edit course
+              </Link>
+              <Link
+                href={r.courses.destroy(course.id)}
+                as="button"
+                onClick={(e) => {
+                  if (!window.confirm("Delete this course?")) e.preventDefault()
+                }}
+                className="text-destructive hover:text-destructive/80 cursor-pointer text-sm transition-colors"
+              >
+                Delete course
+              </Link>
+            </div>
+          )}
         </div>
 
         <div className="mt-4 mb-12 flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
@@ -100,6 +101,6 @@ export default function CoursesShow({ course }: CoursesShowProps) {
           )}
         </div>
       </section>
-    </AppLayout>
+    </>
   )
 }

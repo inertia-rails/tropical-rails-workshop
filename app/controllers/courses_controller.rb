@@ -1,4 +1,8 @@
 class CoursesController < InertiaController
+  allow_unauthenticated_access only: %i[index show]
+
+  before_action :require_instructor, only: %i[new create]
+
   def index
     courses = Course.includes(:instructor).with_attached_cover_image
 
@@ -6,7 +10,8 @@ class CoursesController < InertiaController
     Current.user&.favorites&.where(course: courses)&.load
 
     render inertia: {
-      courses: courses.map { |course| serialize_course(course) }
+      courses: courses.map { |course| serialize_course(course) },
+      can_create: Current.user&.instructor?
     }
   end
 
@@ -27,7 +32,7 @@ class CoursesController < InertiaController
   end
 
   def edit
-    course = Course.find(params[:id])
+    course = Current.user.courses.find(params[:id])
     instructors = User.instructor.order(:name)
 
     render inertia: {
@@ -37,7 +42,7 @@ class CoursesController < InertiaController
   end
 
   def create
-    course = Course.new(**course_params)
+    course = Current.user.courses.new(**course_params)
 
     precognition!(course)
     if course.save
@@ -48,7 +53,7 @@ class CoursesController < InertiaController
   end
 
   def update
-    course = Course.find(params[:id])
+    course = Current.user.courses.find(params[:id])
 
     course.cover_image.purge if params[:remove_cover_image] == "1"
     course.assign_attributes(course_params)
@@ -62,7 +67,7 @@ class CoursesController < InertiaController
   end
 
   def destroy
-    course = Course.find(params[:id])
+    course = Current.user.courses.find(params[:id])
     course.destroy
 
     redirect_to courses_path, notice: "Course deleted."
@@ -77,6 +82,7 @@ class CoursesController < InertiaController
       methods: [ :cover_image_url ]
     ).tap do |json|
       json["favorited"] = course.favorited_by?(Current.user)
+      json["can_edit"] = Current.user&.id == course.instructor_id
       json["lessons"] = course.lessons.map { |l| serialize_lesson(l) } if include_lessons
     end
   end
@@ -90,5 +96,11 @@ class CoursesController < InertiaController
 
   def course_params
     params.permit(:title, :description, :category, :level, :cover_image, :instructor_id)
+  end
+
+  def require_instructor
+    return if Current.user&.instructor?
+
+    redirect_to courses_path, alert: "Only instructors can perform this action."
   end
 end

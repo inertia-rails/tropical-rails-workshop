@@ -1,6 +1,3 @@
-import { Head } from "@inertiajs/react"
-
-import { AppLayout } from "@/layouts/app-layout"
 import type { Instructor } from "@/types"
 
 import { CourseCategories } from "./components/CourseCategories"
@@ -15,14 +12,12 @@ interface HomeProps {
 
 export default function Home({ instructors }: HomeProps) {
   return (
-    <AppLayout>
-      <Head title="Bossanertia — Music School" />
-
+    <>
       <HeroSection />
       <StatsBar />
       <CourseCategories />
       <InstructorsGrid instructors={instructors} />
       <Testimonials />
-    </AppLayout>
+    </>
   )
 }

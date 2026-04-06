@@ -1,4 +1,4 @@
-import { Course } from "@/types/models"
+import type { Course, User } from "@/types/models"
 
 export type * from "./models"
 
@@ -7,8 +7,13 @@ export interface FlashData {
   alert?: string
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface SharedProps {}
+export interface SharedProps {
+  auth: { user: User | null }
+}
+
+export interface LayoutProps {
+  title: string
+}
 
 export type CourseForm = Omit<
   Course,
