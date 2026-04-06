@@ -8,5 +8,6 @@ export interface Course {
   level: "beginner" | "intermediate" | "advanced"
   cover_image_url: string | null
   favorited: boolean
+  can_edit: boolean
   instructor: Instructor
 }

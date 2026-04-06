@@ -1,4 +1,6 @@
 class LessonsController < InertiaController
+  allow_unauthenticated_access
+
   def index
     course = Course.with_lessons.find(params[:course_id])
 
