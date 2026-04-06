@@ -1,17 +1,17 @@
 class LessonsController < InertiaController
-  allow_unauthenticated_access
+  allow_unauthenticated_access only: %i[index]
 
   def index
     course = Course.with_lessons.find(params[:course_id])
 
     render inertia: {
-      course: course.as_json(only: %i[id title]),
+      course: course.as_json(only: %i[id title]).merge(can_edit: Current.user&.id == course.instructor_id),
       lessons: course.lessons.map { |l| serialize_lesson(l) }
     }
   end
 
   def create
-    course = Course.find(params[:course_id])
+    course = Current.user.courses.find(params[:course_id])
     lesson = course.lessons.new(lesson_params)
 
     precognition!(lesson)
@@ -23,7 +23,7 @@ class LessonsController < InertiaController
   end
 
   def destroy
-    lesson = Lesson.find(params[:id])
+    lesson = Lesson.where(course: Current.user.courses).find(params[:id])
     course_id = lesson.course_id
     lesson.destroy
     redirect_to course_lessons_path(course_id), notice: "Lesson deleted."
