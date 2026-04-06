@@ -1,4 +1,4 @@
-import { Head, Link } from "@inertiajs/react"
+import { Link, setLayoutProps } from "@inertiajs/react"
 import { useState } from "react"
 
 import { LessonCard } from "@/components/LessonCard"
@@ -10,22 +10,22 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import * as r from "@/routes"
-import type { Lesson } from "@/types"
+import type { Course, Lesson } from "@/types"
 
 import { LessonFormComponent as LessonForm } from "./components/LessonFormComponent"
 // import { LessonUseForm as LessonForm } from "./components/LessonUseForm"
 
 interface Props {
-  course: { id: number; title: string }
+  course: Pick<Course, 'id' | 'title' | 'can_edit'>
   lessons: Lesson[]
 }
 
 export default function LessonsIndex({ course, lessons }: Props) {
+  setLayoutProps({ title: `Lessons — ${course.title}` })
   const [open, setOpen] = useState(false)
 
   return (
     <>
-      <Head title={`Lessons — ${course.title} — Bossanertia`} />
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-10 flex items-start justify-between gap-4">
           <div className="space-y-2">
@@ -37,9 +37,11 @@ export default function LessonsIndex({ course, lessons }: Props) {
             </Link>
             <h1 className="text-4xl font-bold tracking-tight">Lessons</h1>
           </div>
-          <Button onClick={() => setOpen(true)} className="cursor-pointer">
-            New Lesson
-          </Button>
+          {course.can_edit && (
+            <Button onClick={() => setOpen(true)} className="cursor-pointer">
+              New Lesson
+            </Button>
+          )}
         </div>
 
         {lessons.length === 0 ? (
