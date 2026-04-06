@@ -9,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { AppLayout } from "@/layouts/app-layout"
 import * as r from "@/routes"
 import type { Lesson } from "@/types"
 
@@ -25,7 +24,7 @@ export default function LessonsIndex({ course, lessons }: Props) {
   const [open, setOpen] = useState(false)
 
   return (
-    <AppLayout>
+    <>
       <Head title={`Lessons — ${course.title} — Bossanertia`} />
       <section className="mx-auto max-w-6xl px-6 py-14">
         <div className="mb-10 flex items-start justify-between gap-4">
@@ -64,6 +63,6 @@ export default function LessonsIndex({ course, lessons }: Props) {
           <LessonForm courseId={course.id} open={open} onOpenChange={setOpen} />
         </DialogContent>
       </Dialog>
-    </AppLayout>
+    </>
   )
 }

@@ -1,7 +1,6 @@
-import { Head, Link } from "@inertiajs/react"
+import { Link, setLayoutProps } from "@inertiajs/react"
 
 import { Button } from "@/components/ui/button"
-import { AppLayout } from "@/layouts/app-layout"
 import * as r from "@/routes"
 import type { Instructor } from "@/types"
 
@@ -13,9 +12,10 @@ interface Props {
 }
 
 export default function CoursesNew({ instructors }: Props) {
+  setLayoutProps({ title: "New Course" })
+
   return (
-    <AppLayout>
-      <Head title="New Course — Bossanertia" />
+    <>
       <section className="mx-auto max-w-2xl px-6 py-14">
         <Link
           href={r.courses.index()}
@@ -36,6 +36,6 @@ export default function CoursesNew({ instructors }: Props) {
           </Button>
         </div>
       </section>
-    </AppLayout>
+    </>
   )
 }
