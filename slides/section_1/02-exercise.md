@@ -4,11 +4,22 @@
 
 The controller already fetches instructors but passes nothing to Inertia.
 
-![](./section1-exercise-ruby.png)
+```ruby
+# app/controllers/home_controller.rb
+@instructors = User.instructor.as_json(only: %i[id name])
+render inertia: {}
+```
 
 The component has the wiring commented out:
 
-![](./section1-exercise-ts.png)
+```tsx
+// interface HomeProps { instructors: Instructor[] }
+export default function Home() {
+  const instructors = [] as  Instructor[] // <- hardcoded
+  ...
+}
+
+```
 
 ## Tasks
 

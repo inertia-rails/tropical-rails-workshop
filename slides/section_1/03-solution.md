@@ -6,13 +6,23 @@
 
 Add the key to the inertia hash
 
-![](./section1-solution-ruby.png)
+```ruby
+render inertia: { instructors: @instructors }
+```
 
 ### Component
 
 Uncomment the interface and destructure from props
 
-![](./section1-solution-ts.png)
+```tsx
+interface HomeProps {
+  instructors: Instructor[]
+}
+
+export default function Home({ instructors }: HomeProps) {
+  ...
+}
+```
 
 That’s the basic pattern!
 

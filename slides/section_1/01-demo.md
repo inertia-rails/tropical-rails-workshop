@@ -19,5 +19,17 @@
 * Rails routes drive everything
 * `render inertia: { key: value }` passes props to the component
 
-![](./section1-demo.png)
+```tsx
+export default function Home() {
+  return (
+    <>
+      <HeroSection />
+      <StatsBar />
+      <CourseCategories />
+      <InstructorsGrid />
+      <Testimonials />
+    </>
+  )
+}
+```
 
