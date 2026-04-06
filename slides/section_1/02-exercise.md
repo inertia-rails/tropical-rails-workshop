@@ -1,0 +1,29 @@
+# Section 1: Building an New Application
+
+## Goal: Wire up real instructor data to the home page.
+
+The controller already fetches instructors but passes nothing to Inertia.
+
+![](./section1-exercise-ruby.png)
+
+The component has the wiring commented out:
+
+![](./section1-exercise-ts.png)
+
+## Tasks
+
+* Run `bin/setup` and `bin/dev`, verify the app loads
+* Pass instructors from the controller to the Inertia response
+* Update the component to accept and use the prop
+* Confirm instructor cards appear on the home page
+
+## Stretch goals
+
+* Install the Inertia DevTools (link???) browser extension and inspect the page object to see the props being passed.
+
+## Resources
+
+* [Inertia Rails docs: Responses](https://inertia-rails.dev/guide/responses)
+* [Inertia Rails docs: The page object](https://inertia-rails.dev/guide/the-protocol#the-page-object)
+* [Workshop repo](https://github.com/inertia-rails/tropical-rails-workshop)
+
