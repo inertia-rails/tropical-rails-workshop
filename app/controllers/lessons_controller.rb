@@ -4,9 +4,21 @@ class LessonsController < InertiaController
   def index
     course = Course.with_lessons.find(params[:course_id])
 
+    lessons = course.lessons
+    lessons = case params[:scheduled]
+    when "upcoming" then lessons.upcoming
+    when "past" then lessons.past
+    else lessons
+    end
+    lessons = lessons.search(params[:search]) if params[:search].present?
+
     render inertia: {
       course: course.as_json(only: %i[id title]).merge(can_edit: Current.user&.id == course.instructor_id),
-      lessons: course.lessons.map { |l| serialize_lesson(l) }
+      lessons: lessons.map { |l| serialize_lesson(l) },
+      filters: {
+        scheduled: params[:scheduled],
+        search: params[:search]
+      }
     }
   end
 
