@@ -33,3 +33,6 @@ export default function Home() {
 }
 ```
 
+### Resources
+
+[Customizing the app client-side](https://inertia-rails.dev/guide/client-side-setup#customizing-the-app)

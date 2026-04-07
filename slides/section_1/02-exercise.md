@@ -30,7 +30,7 @@ export default function Home() {
 
 ## Stretch goals
 
-* Install the Inertia DevTools (link???) browser extension and inspect the page object to see the props being passed.
+* Install the [Inertia DevTools](https://github.com/skryukov/inertia-devtools) package and inspect the page object to see the props being passed.
 
 ## Resources
 
