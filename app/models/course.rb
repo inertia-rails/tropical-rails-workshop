@@ -29,6 +29,7 @@ class Course < ApplicationRecord
   def favorited_by?(user)
     return false unless user
 
+    # raise "boom: favorited_by? exploded" # DEMO: uncomment to trigger an error
     user.favorites.loaded? ?
       user.favorites.any? { |f| f.course_id == id } :
       user.favorites.exists?(course_id: id)

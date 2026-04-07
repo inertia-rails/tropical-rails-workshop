@@ -7,6 +7,7 @@ Rails.application.routes.draw do
 
   resources :courses do
     resources :lessons, only: %i[index create destroy]
+    resource :favorite, only: %i[create destroy]
   end
 
   get "about" => "about#index"

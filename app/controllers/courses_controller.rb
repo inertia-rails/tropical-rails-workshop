@@ -5,13 +5,20 @@ class CoursesController < InertiaController
 
   def index
     courses = Course.includes(:instructor).with_attached_cover_image
+    courses = courses.where(category: params[:category]) if params[:category].present?
+    courses = courses.search(params[:search]) if params[:search].present?
 
     # Preload for favorites
     Current.user&.favorites&.where(course: courses)&.load
 
     render inertia: {
       courses: courses.map { |course| serialize_course(course) },
-      can_create: Current.user&.instructor?
+      categories: Course.categories.keys,
+      can_create: Current.user&.instructor?,
+      filters: {
+        category: params[:category],
+        search: params[:search]
+      }
     }
   end
 

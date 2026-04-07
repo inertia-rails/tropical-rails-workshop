@@ -2,6 +2,8 @@ import { Link } from "@inertiajs/react"
 
 import { CourseCategoryIcon } from "@/components/CourseCategoryIcon"
 import { CourseLevelBadge } from "@/components/CourseLevelBadge"
+import { FavoriteButtonVisit as FavoriteButton } from "@/components/FavoriteButtonVisit"
+// import { FavoriteButtonHttp as FavoriteButton } from "@/components/FavoriteButtonHttp"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { capitalize } from "@/lib/utils"
@@ -45,6 +47,7 @@ export default function CourseCard({ course }: { course: Course }) {
             with {course.instructor.name}
           </p>
           <div className="flex items-center gap-2">
+            <FavoriteButton course={course} />
             <Button size="sm" variant="outline" asChild>
               <Link href={r.courses.show(course.id)} prefetch="hover">
                 View

@@ -3,6 +3,10 @@ class Lesson < ApplicationRecord
 
   has_one_attached :cover_image
 
+  scope :search, ->(query) { where("lower(title) LIKE ?", "%#{query.downcase}%") }
+  scope :upcoming, -> { where("scheduled_at IS NULL OR scheduled_at > ?", Time.current) }
+  scope :past, -> { where("scheduled_at <= ?", Time.current) }
+
   before_create :set_position
 
   validates :title, presence: true, length: { minimum: 5 }

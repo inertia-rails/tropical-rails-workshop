@@ -9,18 +9,25 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
 import * as r from "@/routes"
 import type { Course, Lesson } from "@/types"
 
 import { LessonFormComponent as LessonForm } from "./components/LessonFormComponent"
 // import { LessonUseForm as LessonForm } from "./components/LessonUseForm"
 
+type ScheduledFilter = "upcoming" | "past" | null
+
 interface Props {
   course: Pick<Course, 'id' | 'title' | 'can_edit'>
   lessons: Lesson[]
+  filters: {
+    scheduled: ScheduledFilter
+    search: string | null
+  }
 }
 
-export default function LessonsIndex({ course, lessons }: Props) {
+export default function LessonsIndex({ course, lessons, filters }: Props) {
   setLayoutProps({ title: `Lessons — ${course.title}` })
   const [open, setOpen] = useState(false)
 
@@ -42,6 +49,37 @@ export default function LessonsIndex({ course, lessons }: Props) {
               New Lesson
             </Button>
           )}
+        </div>
+
+        <div className="mb-10 flex flex-wrap items-center gap-2">
+          <Input
+            type="search"
+            placeholder="Search lessons…"
+            defaultValue={filters.search ?? ""}
+            className="h-8 w-48"
+          />
+
+          {(["upcoming", "past"] as const).map((scheduled) => (
+            <Button
+              key={scheduled}
+              variant={filters.scheduled === scheduled ? "default" : "outline"}
+              size="sm"
+              asChild
+            >
+              <Link
+                href={r.courseLessons({ courseId: course.id }, { query: { scheduled } })}
+              >
+                <span className="capitalize">{scheduled}</span>
+              </Link>
+            </Button>
+          ))}
+          <Button
+            variant={filters.scheduled === null ? "default" : "outline"}
+            size="sm"
+            asChild
+          >
+            <Link href={r.courseLessons({ courseId: course.id })}>All</Link>
+          </Button>
         </div>
 
         {lessons.length === 0 ? (
