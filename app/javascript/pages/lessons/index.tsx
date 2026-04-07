@@ -1,5 +1,5 @@
-import { Link, setLayoutProps } from "@inertiajs/react"
-import { useState } from "react"
+import { Link, router, setLayoutProps, useRemember } from "@inertiajs/react"
+import { useMemo, useState } from "react"
 
 import { LessonCard } from "@/components/LessonCard"
 import { Button } from "@/components/ui/button"
@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { debounce } from "@/lib/debounce"
 import * as r from "@/routes"
 import type { Course, Lesson } from "@/types"
 
@@ -30,6 +31,30 @@ interface Props {
 export default function LessonsIndex({ course, lessons, filters }: Props) {
   setLayoutProps({ title: `Lessons — ${course.title}` })
   const [open, setOpen] = useState(false)
+  const [search, setSearch] = useRemember(
+    filters.search ?? "",
+    `lessons:search:${course.id}`,
+  )
+
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((value: string) => {
+        router.get(
+          r.courseLessons({ courseId: course.id }).url,
+          {
+            scheduled: filters.scheduled ?? undefined,
+            search: value || undefined,
+          },
+          {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+            only: ["lessons", "filters"],
+          },
+        )
+      }, 300),
+    [filters.scheduled, course.id],
+  )
 
   return (
     <>
@@ -55,7 +80,11 @@ export default function LessonsIndex({ course, lessons, filters }: Props) {
           <Input
             type="search"
             placeholder="Search lessons…"
-            defaultValue={filters.search ?? ""}
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value)
+              debouncedSearch(e.target.value)
+            }}
             className="h-8 w-48"
           />
 
@@ -67,7 +96,10 @@ export default function LessonsIndex({ course, lessons, filters }: Props) {
               asChild
             >
               <Link
-                href={r.courseLessons({ courseId: course.id }, { query: { scheduled } })}
+                href={r.courseLessons(
+                  { courseId: course.id },
+                  { query: { scheduled, search: filters.search ?? undefined } },
+                )}
               >
                 <span className="capitalize">{scheduled}</span>
               </Link>
@@ -78,7 +110,14 @@ export default function LessonsIndex({ course, lessons, filters }: Props) {
             size="sm"
             asChild
           >
-            <Link href={r.courseLessons({ courseId: course.id })}>All</Link>
+            <Link
+              href={r.courseLessons(
+                { courseId: course.id },
+                { query: { search: filters.search ?? undefined } },
+              )}
+            >
+              All
+            </Link>
           </Button>
         </div>
 
