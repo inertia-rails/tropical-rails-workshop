@@ -20,8 +20,8 @@ import { debounce } from "@/lib/debounce"
 import * as r from "@/routes"
 import type { Course, Lesson } from "@/types"
 
-import { LessonFormComponent as LessonForm } from "./components/LessonFormComponent"
-// import { LessonUseForm as LessonForm } from "./components/LessonUseForm"
+// import { LessonFormComponent as LessonForm } from "./components/LessonFormComponent"
+import { LessonUseForm as LessonForm } from "./components/LessonUseForm"
 
 type ScheduledFilter = "upcoming" | "past" | null
 
