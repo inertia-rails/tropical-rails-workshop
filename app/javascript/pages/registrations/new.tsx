@@ -29,10 +29,7 @@ export default function New() {
           <CardDescription>Join Bossanertia and start learning</CardDescription>
         </CardHeader>
         <CardContent>
-          <Form
-            action={r.registrations.create()}
-            validationTimeout={500}
-          >
+          <Form action={r.registrations.create()} validationTimeout={500}>
             {({ errors, processing, validate, invalid, validating }) => (
               <div className="space-y-4">
                 <FormField

@@ -1,4 +1,4 @@
-import { Link, router, useRemember } from "@inertiajs/react"
+import { InfiniteScroll, Link, router, useRemember } from "@inertiajs/react"
 import { useMemo } from "react"
 
 import CourseCard from "@/components/CourseCard"
@@ -19,15 +19,26 @@ interface CoursesIndexProps {
   }
 }
 
-const CoursesIndex = ({ courses, categories, can_create, filters }: CoursesIndexProps) => {
-  const [search, setSearch] = useRemember(filters.search ?? "", "courses:search")
+const CoursesIndex = ({
+  courses,
+  categories,
+  can_create,
+  filters,
+}: CoursesIndexProps) => {
+  const [search, setSearch] = useRemember(
+    filters.search ?? "",
+    "courses:search",
+  )
 
   const debouncedSearch = useMemo(
     () =>
       debounce((value: string) => {
         router.get(
           r.courses.index().url,
-          { category: filters.category ?? undefined, search: value || undefined },
+          {
+            category: filters.category ?? undefined,
+            search: value || undefined,
+          },
           {
             preserveState: true,
             preserveScroll: true,
@@ -73,7 +84,11 @@ const CoursesIndex = ({ courses, categories, can_create, filters }: CoursesIndex
             size="sm"
             asChild
           >
-            <Link href={r.courses.index({ query: { search: filters.search ?? undefined } })}>
+            <Link
+              href={r.courses.index({
+                query: { search: filters.search ?? undefined },
+              })}
+            >
               All
             </Link>
           </Button>
@@ -99,16 +114,28 @@ const CoursesIndex = ({ courses, categories, can_create, filters }: CoursesIndex
         {courses.length === 0 ? (
           <div className="text-muted-foreground py-24 text-center text-sm">
             No courses found.{" "}
-            <Link href={r.courses.index()} className="text-primary hover:underline">
+            <Link
+              href={r.courses.index()}
+              className="text-primary hover:underline"
+            >
               Clear filters
             </Link>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <InfiniteScroll
+            data="courses"
+            buffer={400}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            loading={
+              <div className="text-muted-foreground col-span-full py-8 text-center text-sm">
+                Loading more courses…
+              </div>
+            }
+          >
             {courses.map((course) => {
               return <CourseCard course={course} key={course.id} />
             })}
-          </div>
+          </InfiniteScroll>
         )}
       </section>
     </>

@@ -1,18 +1,34 @@
-import { Link, setLayoutProps } from "@inertiajs/react"
+import { Deferred, Link, setLayoutProps } from "@inertiajs/react"
 
 import { CourseCategoryIcon } from "@/components/CourseCategoryIcon"
 import { CourseLevelBadge } from "@/components/CourseLevelBadge"
+import { EnrolledStudentsVisible as EnrolledStudents } from "@/components/EnrolledStudentsVisible"
+// import { EnrolledStudentsManual as EnrolledStudents } from "@/components/EnrolledStudentsManual"
 import { LessonCard } from "@/components/LessonCard"
+import { StatsSkeleton } from "@/components/Skeleton"
+import type { EnrolledStudent } from "@/components/StudentGrid"
 import { Button } from "@/components/ui/button"
 import { capitalize } from "@/lib/utils"
 import * as r from "@/routes"
 import type { Course, Lesson } from "@/types"
 
-interface CoursesShowProps {
-  course: Course & { lessons: Lesson[] }
+interface Stats {
+  enrolled_count: number
+  lessons_count: number
+  favorites_count: number
 }
 
-export default function CoursesShow({ course }: CoursesShowProps) {
+interface CoursesShowProps {
+  course: Course & { lessons: Lesson[] }
+  stats?: Stats
+  enrolled_students?: EnrolledStudent[]
+}
+
+export default function CoursesShow({
+  course,
+  stats,
+  enrolled_students,
+}: CoursesShowProps) {
   setLayoutProps({ title: course.title })
 
   return (
@@ -81,6 +97,25 @@ export default function CoursesShow({ course }: CoursesShowProps) {
           )}
         </div>
 
+        <div className="mb-12">
+          <Deferred data="stats" fallback={<StatsSkeleton />}>
+            <div className="flex gap-8">
+              {[
+                { label: "Enrolled", value: stats?.enrolled_count ?? 0 },
+                { label: "Lessons", value: stats?.lessons_count ?? 0 },
+                { label: "Favorites", value: stats?.favorites_count ?? 0 },
+              ].map(({ label, value }) => (
+                <div key={label}>
+                  <p className="text-2xl font-bold">{value}</p>
+                  <p className="text-muted-foreground text-xs tracking-wide uppercase">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Deferred>
+        </div>
+
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-semibold tracking-tight">Lessons</h2>
@@ -100,6 +135,8 @@ export default function CoursesShow({ course }: CoursesShowProps) {
             </div>
           )}
         </div>
+
+        <EnrolledStudents students={enrolled_students} />
       </section>
     </>
   )

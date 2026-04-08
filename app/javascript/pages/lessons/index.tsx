@@ -20,7 +20,7 @@ import { LessonFormComponent as LessonForm } from "./components/LessonFormCompon
 type ScheduledFilter = "upcoming" | "past" | null
 
 interface Props {
-  course: Pick<Course, 'id' | 'title' | 'can_edit'>
+  course: Pick<Course, "id" | "title" | "can_edit">
   lessons: Lesson[]
   filters: {
     scheduled: ScheduledFilter
