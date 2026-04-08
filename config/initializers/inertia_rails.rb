@@ -8,4 +8,6 @@ InertiaRails.configure do |config|
   config.always_include_errors_hash = true
 
   config.precognition_prevent_writes = true
+
+  config.ssr_enabled = true
 end

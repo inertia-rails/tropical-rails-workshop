@@ -6,7 +6,7 @@ ARG RUBY_VERSION=4.0.1
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 # Set to "true" to enable server-side rendering
-ARG SSR_ENABLED=false
+ARG SSR_ENABLED=true
 
 WORKDIR /rails
 
