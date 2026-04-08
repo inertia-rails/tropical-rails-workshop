@@ -8,11 +8,12 @@ class CoursesController < InertiaController
     courses = courses.where(category: params[:category]) if params[:category].present?
     courses = courses.search(params[:search]) if params[:search].present?
 
-    # Preload for favorites
-    Current.user&.favorites&.where(course: courses)&.load
+    pagy, page_courses = pagy(courses, limit: 6)
+
+    Current.user&.favorites&.where(course: page_courses)&.load
 
     render inertia: {
-      courses: courses.map { |course| serialize_course(course) },
+      courses: InertiaRails.scroll(pagy) { page_courses.map { serialize_course(it) } },
       categories: Course.categories.keys,
       can_create: Current.user&.instructor?,
       filters: {
@@ -34,7 +35,17 @@ class CoursesController < InertiaController
     course = Course.with_lessons.find(params[:id])
 
     render inertia: {
-      course: serialize_course(course, include_lessons: true)
+      course: serialize_course(course, include_lessons: true),
+      stats: InertiaRails.defer {
+        {
+          enrolled_count: course.enrollments.count,
+          lessons_count: course.lessons.count,
+          favorites_count: course.favorites.count
+        }
+      },
+      enrolled_students: InertiaRails.optional {
+        course.students.as_json(only: %i[id name email])
+      }
     }
   end
 
