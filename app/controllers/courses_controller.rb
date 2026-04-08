@@ -36,13 +36,9 @@ class CoursesController < InertiaController
 
     render inertia: {
       course: serialize_course(course, include_lessons: true),
-      messages: InertiaRails.merge(match_on: "id", prepend: true) {
-        scope = course.messages.includes(:user)
-        scope = scope.where("id > ?", params[:since_id]) if params[:since_id].present?
-        scope.order(id: :desc).limit(50).as_json(
-          only: %i[id body created_at],
-          include: { user: { only: %i[id name] } }
-        )
+      messages: -> {
+        course.messages.includes(:user).order(id: :desc).limit(50)
+        .as_json(only: %i[id body created_at], include: { user: { only: %i[id name] } })
       },
       stats: InertiaRails.defer {
         {
