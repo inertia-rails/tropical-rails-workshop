@@ -15,18 +15,10 @@ interface Props {
 export function CourseChat({ courseId, messages }: Props) {
   const http = useHttp({ body: "" })
 
-  // Delta-load only messages newer than the newest one we have.
-  // Messages arrive in desc order (newest first), so that's messages[0].
-  const sinceId = messages[0]?.id
-
-  const { connected } = useCableSubscription(
+  const { connected } = useCableSubscription<{ message: Message }>(
     { channel: "MessagesChannel", course_id: courseId },
-    () => {
-      router.reload({
-        only: ["messages"],
-        data: sinceId != null ? { since_id: sinceId } : {},
-        preserveUrl: true,
-      })
+    ({ message }) => {
+      router.prependToProp("messages", message)
     },
   )
 
