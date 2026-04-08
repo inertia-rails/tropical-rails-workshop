@@ -76,4 +76,4 @@ http.post(url)
 
 ---
 
-Inertia only allows a single full page visit at a time. Anytime you request a page, Inertia will cancel any in flight visits. However, partial reloads and requests withoptimistic updates are async and can run concurrently. Inertia tracks pending optimistic updates in a queue. Rollbacks simply remove a pending update from the queue and replay the changes in the queue to regenerate the optimistic state. When requests complete successfully, Inertia updates the "baseline" state upon which it applies the pending optimistic update. It's a really cool system!
+Inertia only allows a single full page visit at a time. Anytime you request a page, Inertia will cancel any in flight visits. However, partial reloads and requests with optimistic updates are async and can run concurrently. Inertia tracks pending optimistic updates in a queue. Rollbacks simply remove a pending update from the queue and replay the changes in the queue to regenerate the optimistic state. When requests complete successfully, Inertia updates the "baseline" state upon which it applies the pending optimistic update. It's a really cool system!
