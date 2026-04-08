@@ -2,6 +2,7 @@ import { useForm } from "@inertiajs/react"
 
 import { FormField } from "@/components/FormField"
 import { ImageField } from "@/components/ImageField"
+import { LessonDescriptionAssistant } from "@/components/LessonDescriptionAssistant"
 import { UploadProgress } from "@/components/UploadProgress"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -60,6 +61,10 @@ export function LessonUseForm({ courseId, onOpenChange }: Props) {
           onBlur={() => form.validate("description")}
         />
       </FormField>
+
+      <LessonDescriptionAssistant
+        onUseDescription={(text) => form.setData("description", text)}
+      />
 
       <ImageField name="cover_image" error={form.errors.cover_image} />
 

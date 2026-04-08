@@ -1,6 +1,7 @@
 import { Deferred, Link, setLayoutProps } from "@inertiajs/react"
 
 import { CourseCategoryIcon } from "@/components/CourseCategoryIcon"
+import { CourseChat } from "@/components/CourseChat"
 import { CourseLevelBadge } from "@/components/CourseLevelBadge"
 import { EnrolledStudentsVisible as EnrolledStudents } from "@/components/EnrolledStudentsVisible"
 // import { EnrolledStudentsManual as EnrolledStudents } from "@/components/EnrolledStudentsManual"
@@ -10,7 +11,7 @@ import type { EnrolledStudent } from "@/components/StudentGrid"
 import { Button } from "@/components/ui/button"
 import { capitalize } from "@/lib/utils"
 import * as r from "@/routes"
-import type { Course, Lesson } from "@/types"
+import type { Course, Lesson, Message } from "@/types"
 
 interface Stats {
   enrolled_count: number
@@ -20,12 +21,14 @@ interface Stats {
 
 interface CoursesShowProps {
   course: Course & { lessons: Lesson[] }
+  messages: Message[]
   stats?: Stats
   enrolled_students?: EnrolledStudent[]
 }
 
 export default function CoursesShow({
   course,
+  messages,
   stats,
   enrolled_students,
 }: CoursesShowProps) {
@@ -137,6 +140,10 @@ export default function CoursesShow({
         </div>
 
         <EnrolledStudents students={enrolled_students} />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-14">
+        <CourseChat courseId={course.id} messages={messages} />
       </section>
     </>
   )
