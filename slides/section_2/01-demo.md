@@ -2,7 +2,7 @@
 
 ## Demo: CoursesController
 
-Courses already have a full set of CRUD operations set up. Let's walk through it.
+Courses already have a full set of CRUD operations set up. Let's walk through the create flow.
 
 ### Passing data to the index page
 
