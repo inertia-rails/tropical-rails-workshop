@@ -1,4 +1,10 @@
-import { Link, router, setLayoutProps, useRemember } from "@inertiajs/react"
+import {
+  InfiniteScroll,
+  Link,
+  router,
+  setLayoutProps,
+  useRemember,
+} from "@inertiajs/react"
 import { useMemo, useState } from "react"
 
 import { LessonCard } from "@/components/LessonCard"
@@ -126,11 +132,20 @@ export default function LessonsIndex({ course, lessons, filters }: Props) {
             No lessons yet.
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <InfiniteScroll
+            data="lessons"
+            buffer={400}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            loading={
+              <div className="text-muted-foreground col-span-full py-8 text-center text-sm">
+                Loading more lessons…
+              </div>
+            }
+          >
             {lessons.map((lesson) => (
               <LessonCard key={lesson.id} lesson={lesson} />
             ))}
-          </div>
+          </InfiniteScroll>
         )}
       </section>
 

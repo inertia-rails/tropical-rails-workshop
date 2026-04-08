@@ -12,9 +12,11 @@ class LessonsController < InertiaController
     end
     lessons = lessons.search(params[:search]) if params[:search].present?
 
+    pagy, page_lessons = pagy(lessons, limit: 6)
+
     render inertia: {
       course: course.as_json(only: %i[id title]).merge(can_edit: Current.user&.id == course.instructor_id),
-      lessons: lessons.map { |l| serialize_lesson(l) },
+      lessons: InertiaRails.scroll(pagy) { page_lessons.map { |l| serialize_lesson(l) } },
       filters: {
         scheduled: params[:scheduled],
         search: params[:search]
